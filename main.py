@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
+from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
 
@@ -16,6 +17,14 @@ app = FastAPI(
     title="ChatPat AI Agent",
     description="An AI agent that provides sarcastic yet helpful cooking advice and recipes.",
     version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[os.getenv("dev_frontend_url")],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
