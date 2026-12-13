@@ -31,6 +31,7 @@ npm run dev                    # http://localhost:5173
 | Backend | `GEMINI_MODEL` | Gemini model name (default `gemini-3.5-flash`) |
 | Backend | `GEMINI_FALLBACK_MODELS` | Backup models tried when the main model is busy |
 | Backend | `ALLOWED_ORIGINS` | Comma-separated frontend URLs allowed by CORS |
+| Backend | `ALLOWED_ORIGIN_REGEX` | Optional regex for extra origins, such as Vercel preview URLs |
 | Frontend | `VITE_BASE_URL` | Backend URL the frontend calls |
 
 ## API

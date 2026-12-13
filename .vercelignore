@@ -1,0 +1,5 @@
+# Backend project only: the frontend is deployed as its own Vercel project
+frontend/
+venv/
+__pycache__/
+.env
