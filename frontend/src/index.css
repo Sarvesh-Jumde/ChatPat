@@ -4,10 +4,24 @@
 
 @layer base {
   body {
-    @apply bg-cream font-sans text-chocolate antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
   }
 
   button, input {
     font: inherit;
+  }
+
+  ::selection {
+    background-color: #E4ECDF;
+    color: #17241B;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

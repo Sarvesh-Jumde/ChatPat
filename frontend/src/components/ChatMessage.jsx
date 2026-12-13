@@ -1,11 +1,24 @@
 import RecipeCard from './RecipeCard'
 
 function ChatMessage({ message }) {
-  const isUser = message.role === 'user'
+  if (message.role === 'user') {
+    return (
+      <article className="flex animate-fade-up justify-end">
+        <div className="max-w-[78%] rounded-[14px] rounded-br-[4px] bg-forest px-4 py-3 text-[15px] leading-normal text-white">
+          {message.content}
+        </div>
+      </article>
+    )
+  }
+
+  if (message.recipe) {
+    return <article className="animate-fade-up"><RecipeCard recipe={message.recipe} /></article>
+  }
+
   return (
-    <article className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
-      <div className={`max-w-[86%] rounded-2xl px-4 py-3 text-sm leading-6 shadow-sm ${isUser ? 'rounded-br-md bg-cheese/45 text-chocolate' : 'rounded-bl-md border border-orange bg-white text-chocolate'}`}>
-        {message.recipe ? <RecipeCard recipe={message.recipe} /> : <p className={message.isError ? 'text-spicy' : ''}>{message.content}</p>}
+    <article className="animate-fade-up">
+      <div className={`max-w-[85%] rounded-[14px] border px-4 py-3 text-[15px] leading-relaxed ${message.isError ? 'border-[#E5C4BC] bg-[#FBF1EE] text-[#8A2B17]' : 'border-line bg-white'}`}>
+        {message.content}
       </div>
     </article>
   )
