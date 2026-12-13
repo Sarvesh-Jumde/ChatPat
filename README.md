@@ -9,8 +9,9 @@ ChatPat is an AI Master Chef. Tell it what ingredients you have, and it returns 
 ```bash
 python -m venv venv
 venv\Scripts\activate          # macOS/Linux: source venv/bin/activate
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 cp .env.example .env           # then add your GEMINI_API_KEY
+cd backend
 python main.py                 # http://localhost:8000
 ```
 
@@ -22,6 +23,15 @@ npm install
 cp .env.example .env.development
 npm run dev                    # http://localhost:5173
 ```
+
+## Deploy to Vercel
+
+The repo deploys as one Vercel project using Services (see `vercel.json`):
+
+- `backend` (FastAPI, in `backend/`) serves `/ChatPat/*` and `/health`.
+- `frontend` (Vite, in `frontend/`) serves everything else.
+
+Both share one domain, so the frontend calls the API with relative URLs and needs no CORS setup. In Vercel, set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS`). Leave `VITE_BASE_URL` unset in production.
 
 ## Environment variables
 
