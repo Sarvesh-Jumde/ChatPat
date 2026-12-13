@@ -1,11 +1,20 @@
-import { ChefHat, Sparkles } from 'lucide-react'
+import Logo from './Logo'
 
-function ChatHeader() {
+function ChatHeader({ canReset, onReset }) {
   return (
-    <header className="flex items-center gap-3 bg-gradient-to-r from-orange to-cheese px-5 py-4 text-chocolate">
-      <span className="grid size-11 place-items-center rounded-full bg-white/30 shadow-sm"><ChefHat aria-hidden="true" size={25} /></span>
-      <div><h1 className="text-xl font-extrabold tracking-tight">ChatPat</h1><p className="text-sm font-medium text-chocolate/80">Your delightfully helpful AI chef</p></div>
-      <Sparkles className="ml-auto" aria-hidden="true" size={22} />
+    <header className="border-b border-line">
+      <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-4">
+        <Logo />
+        {canReset && (
+          <button
+            type="button"
+            onClick={onReset}
+            className="min-h-11 rounded-[10px] border border-line px-4 text-sm font-medium transition-colors hover:bg-sage focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
+          >
+            New chat
+          </button>
+        )}
+      </div>
     </header>
   )
 }

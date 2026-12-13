@@ -4,25 +4,19 @@ import ChatHeader from './components/ChatHeader'
 import ChatInput from './components/ChatInput'
 import { requestRecipe } from './services/recipeApi'
 
-const welcomeMessage = {
-  id: 'welcome',
-  role: 'agent',
-  content: "Hello, I'm ChatPat! Tell me what ingredients are lurking in your kitchen and I'll turn them into something delicious.",
-}
-
 function App() {
-  const [messages, setMessages] = useState([welcomeMessage])
+  const [messages, setMessages] = useState([])
   const [ingredients, setIngredients] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const endRef = useRef(null)
+  const inputRef = useRef(null)
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' })
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
   }, [messages, isLoading])
 
-  async function handleSubmit(event) {
-    event.preventDefault()
-    const value = ingredients.trim()
+  async function sendIngredients(rawValue) {
+    const value = rawValue.trim()
     if (!value || isLoading) return
 
     setMessages((current) => [...current, { id: crypto.randomUUID(), role: 'user', content: value }])
@@ -41,16 +35,37 @@ function App() {
       }])
     } finally {
       setIsLoading(false)
+      inputRef.current?.focus()
     }
   }
 
+  function handleSubmit(event) {
+    event.preventDefault()
+    sendIngredients(ingredients)
+  }
+
+  function handleReset() {
+    setMessages([])
+    setIngredients('')
+    inputRef.current?.focus()
+  }
+
   return (
-    <main className="min-h-dvh bg-cream px-3 py-4 sm:px-6 sm:py-8">
-      <div className="mx-auto flex h-[calc(100dvh-2rem)] max-w-3xl flex-col overflow-hidden rounded-3xl border border-orange/20 bg-[#fffaf5] shadow-xl shadow-orange/10 sm:h-[calc(100dvh-4rem)]">
-        <ChatHeader />
-        <ChatArea messages={messages} isLoading={isLoading} endRef={endRef} />
-        <ChatInput ingredients={ingredients} isLoading={isLoading} onIngredientsChange={setIngredients} onSubmit={handleSubmit} />
-      </div>
+    <main className="flex h-dvh flex-col bg-paper">
+      <ChatHeader canReset={messages.length > 0 && !isLoading} onReset={handleReset} />
+      <ChatArea
+        messages={messages}
+        isLoading={isLoading}
+        endRef={endRef}
+        onSuggestion={sendIngredients}
+      />
+      <ChatInput
+        inputRef={inputRef}
+        ingredients={ingredients}
+        isLoading={isLoading}
+        onIngredientsChange={setIngredients}
+        onSubmit={handleSubmit}
+      />
     </main>
   )
 }
